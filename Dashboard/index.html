@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      background: linear-gradient(to right, #300048, #4b007d);
+      height: 100vh;
+      overflow: hidden;
+    }
+    .sidebar {
+      width: 250px;
+      background: #1c0033;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sidebar h2 {
+      margin-bottom: 30px;
+    }
+    .sidebar ul {
+      list-style: none;
+    }
+    .sidebar ul li {
+      margin: 15px 0;
+      cursor: pointer;
+      opacity: 0.8;
+    }
+    .sidebar ul li:hover {
+      opacity: 1;
+    }
+    .main {
+      flex: 1;
+      background: #f5f5f5;
+      border-top-left-radius: 30px;
+      border-bottom-left-radius: 30px;
+      padding: 30px;
+      overflow-y: auto;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    .summary {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 20px;
+      flex: 1;
+      min-width: 180px;
+    }
+    .card h4 {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .charts {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .chart-box {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 20px;
+      flex: 2;
+    }
+    .pie-box {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 20px;
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div>
+      <h2>💸 Transfer</h2>
+      <ul>
+        <li>Dashboard</li>
+        <li>Send Money</li>
+        <li>Request Money</li>
+        <li>History</li>
+        <li>Messages</li>
+        <li>Settings</li>
+      </ul>
+    </div>
+    <div>
+      <p>Logout</p>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>Dashboard</h1>
+      <div>
+        <button>Add Account</button>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="card">
+        <h4>Total Sent</h4>
+        <p>$20,841.52</p>
+      </div>
+      <div class="card">
+        <h4>Total Received</h4>
+        <p>$58,410.52</p>
+      </div>
+      <div class="card">
+        <h4>Last Year Sent</h4>
+        <p>$94,291.72</p>
+      </div>
+      <div class="card">
+        <h4>All Time Sent</h4>
+        <p>$255,451.52</p>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="chart-box">
+        <canvas id="lineChart"></canvas>
+      </div>
+      <div class="pie-box">
+        <canvas id="pieChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    new Chart(lineCtx, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        datasets: [
+          {
+            label: 'Sent',
+            data: [10000, 15000, 12000, 18000, 17000, 14000, 19000, 16000, 17000, 22000, 24000, 20000],
+            backgroundColor: 'rgba(153, 102, 255, 0.2)',
+            borderColor: 'rgba(153, 102, 255, 1)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.4
+          },
+          {
+            label: 'Received',
+            data: [12000, 18000, 14000, 19000, 16000, 15000, 21000, 17000, 18000, 23000, 25000, 21000],
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            borderColor: 'rgba(75, 192, 192, 1)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: true
+          }
+        }
+      }
+    });
+
+    const pieCtx = document.getElementById('pieChart').getContext('2d');
+    new Chart(pieCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Sent', 'Received'],
+        datasets: [
+          {
+            label: 'Transactions',
+            data: [20841.52, 58410.52],
+            backgroundColor: ['#9932CC', '#00CED1'],
+            hoverOffset: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

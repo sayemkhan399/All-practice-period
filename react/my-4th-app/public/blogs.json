@@ -1,0 +1,43 @@
+[
+    {
+      "id": "1",
+      "cover": "https://i.ibb.co.com/bFSFqNx/1.jpg",
+      "title": "The Lost Horizon",
+      "author": "Emma Lane",
+      "author_img": "https://i.ibb.co.com/gFMrrXx/boy1.png",
+      "posted_date": "2023-10-21",
+      "reading_time": "6 min",
+      "hashtags": ["#adventure", "#mystery", "#fiction"]
+    },
+    {
+      "id": "2",
+      "cover": "https://i.ibb.co.com/ZKXd803/2.png",
+      "title": "Digital Nomad Life",
+      "author": "Jason Kim",
+      "author_img": "https://i.ibb.co.com/QPdf8rS/boy2.jpg",
+      "posted_date": "2023-09-12",
+      "reading_time": "5 min",
+      "hashtags": ["#travel", "#lifestyle", "#remoteWork"]
+    },
+    {
+      "id": "3",
+      "cover": "https://i.ibb.co.com/Vg7JcGz/3.png",
+      "title": "The Art of Mindfulness",
+      "author": "Sophia Zhang",
+      "author_img": "https://i.ibb.co.com/s5ynxBD/girl1.jpg",
+      "posted_date": "2023-11-02",
+      "reading_time": "8 min",
+      "hashtags": ["#mindfulness", "#selfCare", "#wellness"]
+    },
+    {
+      "id": "4",
+      "cover": "https://i.ibb.co.com/yNr6mYy/4.jpg",
+      "title": "Understanding Quantum Computing",
+      "author": "Liam Patel",
+      "author_img": "https://i.ibb.co.com/xf75pgN/girl2.jpg",
+      "posted_date": "2023-10-28",
+      "reading_time": "12 min",
+      "hashtags": ["#technology", "#quantumComputing", "#innovation"]
+    }
+  ]
+  

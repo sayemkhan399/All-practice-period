@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen flex flex-col md:flex-row font-sans overflow-hidden">
+    <!-- Mobile Menu Button -->
+    <div class="md:hidden bg-[#f4efff] p-4 flex justify-between items-center">
+      <div class="text-xl font-bold text-purple-700"></div>
+      <button id="menuToggle" class="text-purple-700 focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed z-40 top-0 left-0 md:static w-[70%] sm:w-[60%] md:w-64 bg-[#f4efff] p-6 flex-col justify-between h-full hidden md:flex transition-all duration-300">
+      <div>
+        <div class="text-center mb-10">
+          <div class="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-2"></div>
+          <div class="text-lg font-medium">User Name</div>
+          <div class="text-sm text-gray-500">user@example.com</div>
+        </div>
+        <nav class="space-y-2" id="navItems">
+          <button onclick="showContent('home', this)" class="nav-btn w-full text-left flex items-center px-3 py-2 rounded-lg hover:bg-purple-100 text-purple-700 font-medium">
+            <span class="ml-2">Home</span>
+          </button>
+          <button onclick="showContent('about', this)" class="nav-btn w-full text-left flex items-center px-3 py-2 rounded-lg hover:bg-purple-100 text-purple-700 font-medium">
+            <span class="ml-2">About</span>
+          </button>
+          <button onclick="showContent('chat', this)" class="nav-btn w-full text-left flex items-center px-3 py-2 rounded-lg hover:bg-purple-100 text-purple-700 font-medium">
+            <span class="ml-2">Chat</span>
+          </button>
+          <button onclick="showContent('dashboard', this)" class="nav-btn w-full text-left flex items-center px-3 py-2 rounded-lg hover:bg-purple-100 text-purple-700 font-medium">
+            <span class="ml-2">Dashboard</span>
+          </button>
+        </nav>
+      </div>
+      <div class="text-sm text-gray-600 mt-6">
+        <a href="#" class="flex items-center hover:text-purple-600">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3v2.25M14.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0h18" />
+          </svg>
+          Settings
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+      <header class="hidden md:flex bg-white p-4 shadow justify-between items-center relative">
+        <div class="text-xl font-bold text-purple-700">⚡ Content Hub</div>
+        <div class="relative">
+          <button id="profileToggle" class="w-10 h-10 rounded-full bg-gray-300 focus:outline-none"></button>
+          <div id="profileMenu" class="hidden absolute right-0 mt-2 w-40 bg-white rounded shadow border text-sm">
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Edit Profile</a>
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Log Out</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="mainContent" class="flex-1 overflow-auto p-4 sm:p-6 md:p-8">
+        <div id="home" class="content-section">
+          <h1 class="text-2xl font-semibold">Welcome to Content Hub</h1>
+          <p class="mt-2 text-gray-600">Select a menu item to get started.</p>
+        </div>
+
+        <div id="about" class="content-section hidden">
+          <h2 class="text-2xl font-semibold mb-4">About Content Hub</h2>
+          <p class="text-gray-700">Content Hub is a versatile dashboard platform that helps users manage various types of content and interactions. Use the navigation to explore features.</p>
+        </div>
+
+        <div id="chat" class="content-section hidden">
+          <h2 class="text-2xl font-semibold mb-4">Chat</h2>
+          <p class="text-gray-700">The chat functionality is coming soon. Stay tuned for updates!</p>
+        </div>
+
+        <div id="dashboard" class="content-section hidden space-y-6">
+          <h2 class="text-2xl font-semibold">Bank Account Dashboard</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white p-4 rounded-lg shadow">
+              <h3 class="text-sm text-gray-500">Account Balance</h3>
+              <p class="text-2xl font-semibold text-green-600">$12,450.00</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow">
+              <h3 class="text-sm text-gray-500">Total Transactions</h3>
+              <p class="text-2xl font-semibold text-blue-600">$78,300.00</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow">
+              <h3 class="text-sm text-gray-500">Monthly Income</h3>
+              <input type="month" id="monthInput" class="mt-2 w-full p-2 border rounded" />
+              <p id="monthlyIncome" class="text-2xl font-semibold text-purple-600 mt-2">$5,200.00</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow">
+              <h3 class="text-sm text-gray-500">Yearly Income</h3>
+              <input type="number" id="yearInput" class="mt-2 w-full p-2 border rounded" placeholder="2025" />
+              <p id="yearlyIncome" class="text-2xl font-semibold text-indigo-600 mt-2">$62,400.00</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-lg shadow overflow-auto">
+            <h3 class="text-lg font-medium mb-4">Investor List</h3>
+            <table class="min-w-full text-left">
+              <thead class="bg-gray-100">
+                <tr>
+                  <th class="py-2 px-4">Name</th>
+                  <th class="py-2 px-4">Email</th>
+                  <th class="py-2 px-4">Amount Invested</th>
+                  <th class="py-2 px-4">Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t">
+                  <td class="py-2 px-4">Alice Johnson</td>
+                  <td class="py-2 px-4">alice@example.com</td>
+                  <td class="py-2 px-4">$10,000</td>
+                  <td class="py-2 px-4">2025-01-15</td>
+                </tr>
+                <tr class="border-t">
+                  <td class="py-2 px-4">Bob Smith</td>
+                  <td class="py-2 px-4">bob@example.com</td>
+                  <td class="py-2 px-4">$8,000</td>
+                  <td class="py-2 px-4">2025-02-10</td>
+                </tr>
+                <tr class="border-t">
+                  <td class="py-2 px-4">Carol Davis</td>
+                  <td class="py-2 px-4">carol@example.com</td>
+                  <td class="py-2 px-4">$5,000</td>
+                  <td class="py-2 px-4">2025-03-05</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      function showContent(sectionId, clickedBtn) {
+        document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+        document.getElementById(sectionId).classList.remove('hidden');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.remove('bg-purple-600', 'text-white');
+          btn.classList.add('text-purple-700');
+        });
+        clickedBtn.classList.remove('text-purple-700');
+        clickedBtn.classList.add('bg-purple-600', 'text-white');
+
+        if (window.innerWidth < 768) {
+          document.getElementById('sidebar').classList.add('hidden');
+        }
+      }
+
+      document.getElementById('menuToggle').addEventListener('click', () => {
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('flex');
+      });
+
+      document.getElementById('profileToggle').addEventListener('click', () => {
+        const menu = document.getElementById('profileMenu');
+        menu.classList.toggle('hidden');
+      });
+
+      document.addEventListener('click', function (e) {
+        const menu = document.getElementById('profileMenu');
+        const button = document.getElementById('profileToggle');
+        if (!button.contains(e.target) && !menu.contains(e.target)) {
+          menu.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('monthInput').addEventListener('change', function () {
+        const selectedMonth = this.value;
+        const income = selectedMonth ? (Math.random() * 5000 + 2000).toFixed(2) : '0.00';
+        document.getElementById('monthlyIncome').textContent = `$${income}`;
+      });
+
+      document.getElementById('yearInput').addEventListener('input', function () {
+        const year = this.value;
+        const income = year ? (Math.random() * 60000 + 20000).toFixed(2) : '0.00';
+        document.getElementById('yearlyIncome').textContent = `$${income}`;
+      });
+    </script>
+  </body>
+</html>

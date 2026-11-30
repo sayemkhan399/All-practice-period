@@ -1,0 +1,66 @@
+.right-custom {
+  right: calc(var(--spacing) * -18);
+}
+
+.icon-card {
+  height: 3rem;
+  width: 3rem;
+}
+.parent-card {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 10rem;
+}
+.card-style {
+  margin-left: 2.5rem;
+}
+.box-shadow {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+.c-border-1 {
+  border-bottom: 3px solid #86bef7;
+}
+.c-border-2 {
+  border-bottom: 3px solid #dc6a61;
+}
+.c-border-3 {
+  border-bottom: 3px solid #f8d65b;
+}
+.c-border-4 {
+  border-bottom: 3px solid #b071c1;
+}
+.custom-letter-spacing {
+  letter-spacing: 5px;
+}
+.custom-line-height {
+  line-height: 1.5;
+}
+.right::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+.right::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.right::-webkit-scrollbar-track {
+  background: transparent;
+}
+.hexagon {
+  width: 120px;
+  height: 120px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  font-size: 40px;
+  color: white;
+}
+.body-bg {
+  background-color: rgb(174, 184, 193);
+}

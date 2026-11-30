@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Wizard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class=" text-white p-4 ">
+        <div class="container flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <!-- Edit Tones Icon -->
+                <button id="edit-tones-btn" class="p-2 hover:text-var(--accent-pink) rounded-full transition duration-200">
+                    <i class="fas fa-sliders-h text-[30px]"></i>
+                </button>
+                <!-- Removed Text Genie from header to place it in main content for centering -->
+            </div>
+            <!-- Settings Icon -->
+            <button id="settings-btn" class="p-2 hover:text-var(--accent-blue) rounded-full transition duration-200">
+                    <i class="fas fa-cog text-[30px]"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Section -->
+        <main class="container py-8 flex flex-col items-center">
+            <!-- Centered Heading and Introductory Text -->
+            <h1 class="text-[50px] font-extrabold tracking-wider mb-4 bg-gradient-to-r from-[#0555fb] via-[#5227fd] to-[#7610ff] bg-clip-text text-transparent">Text Wizard</h1>
+            <p class="text-md tracking-wide mb-8  text-center max-w-2xl">
+                Instantly correct grammar, rephrase, and transform your writing with the power of AI.
+                Paste or type your text below and get creative, professional, or fun variations in seconds.
+            </p>
+
+            <div class="card w-full mb-6">
+                <label for="text-input" class="block text-left text-lg font-medium mb-2 " style="color: var(--accent-green);">Enter your text:</label>
+                <textarea id="text-input" rows="8" class="w-full p-4 border rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 text-gray-200 placeholder-gray-400" placeholder="Type your text here..."></textarea>
+                <p class="text-right text-sm mt-1" style="color: var(--text-accent);"><span id="char-count">0</span> characters</p>
+
+                <div class="flex flex-row space-x-4 mt-6">
+                    <button id="enhance-text-btn" class="flex items-center justify-center font-bold py-3 px-6 rounded-lg shadow-md transform hover:scale-105 btn-theme-primary">
+                        <span class="mr-2 text-xl">✨</span> Enhance Text (All Tones)
+                    </button>
+                    <button id="enhance-banglish-btn" class="flex items-center justify-center font-bold py-3 px-6 rounded-lg shadow-md transform hover:scale-105 btn-theme-green">
+                        <span class="mr-2 text-xl">🇧🇩</span> Enhance Banglish
+                    </button>
+                    <button id="banglish-to-bangla-btn" class="flex items-center justify-center font-bold py-3 px-6 rounded-lg shadow-md transform hover:scale-105 btn-theme-purple">
+                        <span class="mr-2 text-xl">🔠</span> Banglish to Bangla
+                    </button>
+                    <button id="parts-of-speech-btn" class="flex items-center justify-center font-bold py-3 px-6 rounded-lg shadow-md transform hover:scale-105 btn-analysis">
+                        <span class="mr-2 text-xl">📚</span> Parts of Speech
+                    </button>
+                    <button id="tense-analysis-btn" class="flex items-center justify-center font-bold py-3 px-6 rounded-lg shadow-md transform hover:scale-105 btn-analysis">
+                        <span class="mr-2 text-xl">⏰</span> Tense Analysis
+                    </button>
+                </div>
+            </div>
+
+            <!-- Output Area -->
+            <div class="card w-full mt-6 mb-8">
+                <h3 class="text-xl font-semibold mb-4" style="color: var(--accent-blue);">Results:</h3>
+
+                <div class="flex items-center space-x-2 mb-4 p-3 rounded-lg border result-display-box">
+                    <div class="bg-gray-700 text-white font-semibold py-2 px-4 rounded-lg flex-shrink-0">Original Text</div>
+                    <div id="original-text-display" class="flex-grow whitespace-pre-wrap"></div>
+                </div>
+
+                <div class="flex items-center space-x-2 mb-6 p-3 rounded-lg border result-display-box">
+                    <div class="bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg flex-shrink-0">Corrected Text</div>
+                    <div id="corrected-text-display" class="flex-grow whitespace-pre-wrap"></div>
+                </div>
+
+                <h3 class="text-xl font-semibold mb-4" style="color: var(--accent-pink);">Variations:</h3>
+                <div id="variations-output-area" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Tone variations will be rendered here -->
+                </div>
+                <div id="loading-indicator" class="loader mx-auto mt-4"></div>
+            </div>
+        </main>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <button class="modal-close-btn" id="settings-close-btn"><i class="fas fa-times"></i></button>
+                <h2 class="text-2xl font-semibold mb-6 flex items-center" style="color: var(--accent-blue);">
+                    <i class="fas fa-cog mr-3"></i> Settings
+                </h2>
+                <div class="mb-4">
+                    <label for="gemini-api-key" class="block font-medium mb-2" style="color: var(--text-light);">Gemini API Key</label>
+                    <input type="password" id="gemini-api-key" class="w-full text-black text-2xl p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Enter your Gemini API key">
+                    <a href="https://makersuite.google.com/app/apikey" target="_blank" class="hover:underline text-sm mt-2 block" style="color: var(--accent-blue);">Get a Key <i class="fas fa-external-link-alt ml-1 text-xs"></i></a>
+                </div>
+                <div class="flex justify-end space-x-4 mt-6">
+                    <button id="settings-cancel-btn" class="font-bold py-2 px-5 rounded-lg transition duration-200" style="color: var(--text-light); background-color: var(--dark-bg-secondary); border: 1px solid var(--text-accent);">
+                        Cancel
+                    </button>
+                    <button id="settings-save-btn" class="font-bold py-2 px-5 rounded-lg transition duration-200 btn-theme-primary">
+                        Save Key
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Tones Modal -->
+        <div id="edit-tones-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <button class="modal-close-btn" id="edit-tones-close-btn"><i class="fas fa-times"></i></button>
+                <h2 class="text-2xl font-semibold mb-6 flex items-center" style="color: var(--accent-purple);">
+                    <i class="fas fa-sliders-h mr-3"></i> Edit Tones
+                </h2>
+                <div id="tones-list" class="space-y-3 mb-6 max-h-60 overflow-y-auto pr-2">
+                    <!-- Tones will be rendered here by JavaScript -->
+                </div>
+                <div class="flex space-x-2 mb-4">
+                    <input type="text" id="add-tone-input" class="flex-grow p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Add new tone">
+                    <button id="add-tone-btn" class="font-bold py-2 px-4 rounded-lg transition duration-200 btn-theme-primary">
+                        <i class="fas fa-plus mr-1"></i> Add Tone
+                    </button>
+                </div>
+                <div class="flex justify-end space-x-4 mt-6">
+                    <button id="edit-tones-cancel-btn" class="font-bold py-2 px-5 rounded-lg transition duration-200" style="color: var(--text-light); background-color: var(--dark-bg-secondary); border: 1px solid var(--text-accent);">
+                        Cancel
+                    </button>
+                    <button id="edit-tones-save-btn" class="font-bold py-2 px-5 rounded-lg transition duration-200 btn-theme-primary">
+                        Save Tones
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copy Message -->
+        <div id="copy-message" class="copy-message">Text copied!</div>
+
+        <script src="script.js"> </script>
+    </body>
+    </html>
+    

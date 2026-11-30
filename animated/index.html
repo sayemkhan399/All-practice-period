@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Animated Mockup</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+        .navbar {
+            background-color: #333;
+            color: white;
+            padding: 15px;
+        }
+        .hero {
+            padding: 50px;
+        }
+        .btn {
+            background-color: #008CBA;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.3s ease-in-out;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background-color: #005f73;
+            transform: scale(1.1);
+        }
+        .video-container {
+            margin: 20px auto;
+            max-width: 80%;
+            background: none;
+            position: relative;
+        }
+        video {
+            width: 100%;
+            border-radius: 10px;
+            background: none;
+            pointer-events: none; /* Disable interaction with video controls */
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">3D Animated Mockup</div>
+    <div class="hero">
+        <h1>Welcome to the 3D Mockup</h1>
+        <p>Click the button to change cube color</p>
+        <button class="btn" onclick="changeCubeColor()">Click Me</button>
+        <div class="video-container">
+            <video autoplay loop muted>
+                <source src="Core_3_19_2025_16_5_9_contentcore.xyz.webm" type="video/webm">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+    <script>
+        function changeCubeColor() {
+            let colors = ['#ff5733', '#33ff57', '#3357ff', '#f4a261', '#e63946', '#2a9d8f'];
+            document.querySelector('.btn').style.background = colors[Math.floor(Math.random() * colors.length)];
+        }
+    </script>
+</body>
+</html>

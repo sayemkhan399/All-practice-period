@@ -1,0 +1,87 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items:center ;
+    justify-content: center;
+    background-color: aliceblue;
+}
+.main-container{
+    width: 90%;
+    height: 80%;
+    display: flex;
+    align-items:center ;
+    justify-content: center;
+    gap: 30px;
+    background-color: rgb(138, 125, 150);
+}
+.container{
+    width: 900px;
+    height: 350px;
+    overflow: hidden; 
+}
+#left-btn, #right-btn{
+    cursor: pointer;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: aqua;
+}
+.cards{
+    position: relative;
+    width: 900px;
+    height: 100%;
+}
+
+.container .card-1{
+    background-color: yellowgreen;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 900px;
+    height: 350px;
+}
+.container .card-2{
+    background-color: rgb(205, 50, 50);
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 900px;
+    height: 350px;
+}
+.container .card-3{
+    background-color: rgb(205, 50, 164);
+    position: absolute;
+    top: 0;
+    left: 200%;
+    width: 900px;
+    height: 350px;
+}
+.container .card-4{
+    background-color: rgb(190, 205, 50);
+    position: absolute;
+    top: 0;
+    left: 300%;
+    width: 900px;
+    height: 350px;
+}
+.container .card-5{
+    background-color: rgb(122, 50, 205);
+    position: absolute;
+    top: 0;
+    left: 400%;
+    width: 900px;
+    height: 350px;
+}
+.container .card-6{
+    background-color: rgb(103, 83, 155);
+    position: absolute;
+    top: 0;
+    left: 500%;
+    width: 900px;
+    height: 350px;
+}

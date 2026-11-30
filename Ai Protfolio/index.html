@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Navigation Bar -->
+  <nav class="fixed top-0 w-full bg-gray-900 text-white z-50">
+    <div class="container mx-auto px-4 flex justify-between items-center py-4">
+      <div class="text-lg font-bold">MyPortfolio</div>
+      <ul class="hidden md:flex space-x-6">
+        <li><a href="#home" class="hover:text-red-500 transition-colors scroll-smooth">Home</a></li>
+        <li><a href="#about" class="hover:text-red-500 transition-colors scroll-smooth">About</a></li>
+        <li><a href="#projects" class="hover:text-red-500 transition-colors scroll-smooth">Projects</a></li>
+        <li><a href="#skills" class="hover:text-red-500 transition-colors scroll-smooth">Skills</a></li>
+        <li><a href="#contact" class="hover:text-red-500 transition-colors scroll-smooth">Contact</a></li>
+      </ul>
+      <div class="md:hidden cursor-pointer" onclick="toggleMenu()">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+      </div>
+    </div>
+    <ul id="mobile-menu" class="hidden md:hidden bg-gray-900 text-white absolute w-full top-16 left-0 space-y-2 p-4">
+      <li><a href="#home" class="block hover:text-red-500 transition-colors scroll-smooth">Home</a></li>
+      <li><a href="#about" class="block hover:text-red-500 transition-colors scroll-smooth">About</a></li>
+      <li><a href="#projects" class="block hover:text-red-500 transition-colors scroll-smooth">Projects</a></li>
+      <li><a href="#skills" class="block hover:text-red-500 transition-colors scroll-smooth">Skills</a></li>
+      <li><a href="#contact" class="block hover:text-red-500 transition-colors scroll-smooth">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home" class="h-screen bg-cover bg-center bg-no-repeat scroll-smooth" style="background-image: url('2.png');">
+    <div class="flex flex-col justify-center items-center h-full text-white text-center">
+      <h1 class="text-5xl font-bold mb-4" data-aos="fade-up" data-aos-duration="1000">Hi, I'm John Doe</h1>
+      <p class="text-xl mb-6" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">A passionate Web Developer & Designer</p>
+      <a href="#contact" class="bg-red-500 text-white px-6 py-3 rounded-md hover:bg-red-600 transition-colors scroll-smooth" data-aos="fade-up" data-aos-delay="600" data-aos-duration="1000">Hire Me</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-16 bg-white scroll-smooth">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-8" data-aos="fade-up" data-aos-duration="1000">About Me</h2>
+      <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+        <img src="sayem.jpeg" alt="Profile Picture" class="w-64 h-64 rounded-lg object-cover" data-aos="zoom-in" data-aos-duration="1000">
+        <div class="max-w-lg" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+          <p class="mb-4">
+            I am a full-stack developer with expertise in building web applications using modern technologies.
+            My passion lies in creating user-friendly and visually appealing websites.
+          </p>
+          <p>
+            I enjoy solving complex problems and continuously learning new skills to stay updated in the tech world.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-16 bg-gray-100 scroll-smooth">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-8" data-aos="fade-up" data-aos-duration="1000">My Projects</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1000">
+          <img src="2.png" alt="Project 1" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="text-xl font-bold mb-2">Project 1</h3>
+            <p>A responsive e-commerce website built with React and Node.js.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+          <img src="project2.jpg" alt="Project 2" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="text-xl font-bold mb-2">Project 2</h3>
+            <p>A task management app using Vue.js and Firebase.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105" data-aos="fade-up" data-aos-delay="500" data-aos-duration="1000">
+          <img src="project3.jpg" alt="Project 3" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="text-xl font-bold mb-2">Project 3</h3>
+            <p>A portfolio website template designed with HTML, CSS, and JavaScript.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-16 bg-white scroll-smooth">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-8" data-aos="fade-up" data-aos-duration="1000">My Skills</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div data-aos="fade-up" data-aos-delay="100" data-aos-duration="1000">
+          <h3 class="text-xl font-bold mb-2">HTML</h3>
+          <div class="bg-gray-200 rounded-full overflow-hidden h-2">
+            <div class="bg-red-500 h-full w-full"></div>
+          </div>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+          <h3 class="text-xl font-bold mb-2">CSS</h3>
+          <div class="bg-gray-200 rounded-full overflow-hidden h-2">
+            <div class="bg-blue-500 h-full w-4/5"></div>
+          </div>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="500" data-aos-duration="1000">
+          <h3 class="text-xl font-bold mb-2">JavaScript</h3>
+          <div class="bg-gray-200 rounded-full overflow-hidden h-2">
+            <div class="bg-yellow-500 h-full w-4/5"></div>
+          </div>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="700" data-aos-duration="1000">
+          <h3 class="text-xl font-bold mb-2">React</h3>
+          <div class="bg-gray-200 rounded-full overflow-hidden h-2">
+            <div class="bg-cyan-500 h-full w-4/5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 bg-gray-100 scroll-smooth">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-8" data-aos="fade-up" data-aos-duration="1000">Contact Me</h2>
+      <form id="contact-form" class="max-w-md mx-auto space-y-4">
+        <input type="text" placeholder="Your Name" required class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-500" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1000">
+        <input type="email" placeholder="Your Email" required class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-500" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+        <textarea placeholder="Your Message" required class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-500" rows="4" data-aos="fade-up" data-aos-delay="500" data-aos-duration="1000"></textarea>
+        <button type="submit" class="bg-red-500 text-white px-6 py-3 rounded-md hover:bg-red-600 transition-colors" data-aos="fade-up" data-aos-delay="700" data-aos-duration="1000">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-4 text-center scroll-smooth">
+    <p>&copy; 2023 MyPortfolio. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init();
+
+    // Toggle Mobile Menu
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>

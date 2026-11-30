@@ -1,0 +1,21 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+section{
+    width: 90%;
+    height: 80%;
+}
+.card{
+    width: 90%;
+    height: 80%;
+    background-color: blue;
+}

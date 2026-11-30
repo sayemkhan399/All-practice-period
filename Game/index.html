@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/e3320df65f.js" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                clifford: '#da373d',
+              }
+            }
+          }
+        }
+      </script>
+    <title>Document</title>
+</head>
+<body class="bg-white">
+    <header class="bg-white main-container mx-24">
+      <div class="navbar ">
+        <div class="navbar-start">
+          <div class="dropdown">
+            <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h8m-8 6h16" />
+              </svg>
+            </div>
+            <ul
+              tabindex="0"
+              class="menu menu-sm dropdown-content bg-white text-black rounded-box z-[1] mt-3 w-52 p-2 shadow">
+              <li><a>Home</a></li>
+              <li><a>About</a></li>
+              <li><a>Pages</a></li>
+              <li><a>Blog</a></li>
+              <li><a>Contact</a></li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost text-3xl"><h1 class="text-black">Hockey <span class="text-red-500 text-4xl">'</span>S</h1></a>
+        </div>
+        <div class="navbar-center hidden lg:flex">
+          <ul class="menu menu-horizontal px-1 text-black">
+            <li><a>Home</a></li>
+            <li><a>About</a></li>
+            <li><a>Pages</a></li>
+            <li><a>Blog</a></li>
+            <li><a>Contact</a></li>
+          </ul>
+        </div>
+        <div class="navbar-end  flex gap-8">
+          <i class="fa-solid fa-magnifying-glass text-xl text-black"></i>
+          <a class="btn w-36 bg-red-500 border-none text-white">Get Ticket</a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class=" main-container mx-24">
+        <div class="justify-center px-20 py-16">
+          <div class="carousel w-full rounded-xl">
+            <div id="slide1" class="carousel-item relative w-full">
+              <img
+                src="Images/1.png"
+                class="w-full" />
+              <div class="absolute left-5 bottom-6 ">
+                <a href="#slide4" class="btn btn-circle">❮</a>
+                <a href="#slide2" class="btn btn-circle">❯</a>
+              </div>
+              <div class="w-96  bg-black text-white absolute right-5 bottom-6 rounded-xl p-5">
+                <h1 class=" font-extrabold">Meet All the heros from the field</h1>
+                <p class="my-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus rerum cupiditate ipsam repudiandae eos cumque nisi nemo explicabo quasi. Optio.</p>
+              </div>
+            </div>
+            <div id="slide2" class="carousel-item relative w-full">
+              <img
+                src="Images/1.png"
+                class="w-full" />
+              <div class="absolute left-5 bottom-6">
+                <a href="#slide1" class="btn btn-circle">❮</a>
+                <a href="#slide3" class="btn btn-circle">❯</a>
+              </div>
+              <div class="w-96  bg-black text-white absolute right-5 bottom-6 rounded-xl p-5">
+                <h1 class=" font-extrabold">Meet All the heros from the field</h1>
+                <p class="my-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus rerum cupiditate ipsam repudiandae eos cumque nisi nemo explicabo quasi. Optio.</p>
+              </div>
+            </div>
+            <div id="slide3" class="carousel-item relative w-full">
+              <img
+                src="Images/1.png"
+                class="w-full" />
+              <div class="absolute left-5 bottom-6">
+                <a href="#slide2" class="btn btn-circle">❮</a>
+                <a href="#slide4" class="btn btn-circle">❯</a>
+              </div>
+              <div class="w-96  bg-black text-white absolute right-5 bottom-6 rounded-xl p-5">
+                <h1 class=" font-extrabold">Meet All the heros from the field</h1>
+                <p class="my-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus rerum cupiditate ipsam repudiandae eos cumque nisi nemo explicabo quasi. Optio.</p>
+              </div>
+            </div>
+            <div id="slide4" class="carousel-item relative w-full">
+              <img
+                src="Images/1.png"
+                class="w-full" />
+              <div class="absolute left-5 bottom-6 ">
+                <a href="#slide3" class="btn btn-circle">❮</a>
+                <a href="#slide1" class="btn btn-circle">❯</a>
+              </div>
+              <div class="w-96  bg-black text-white absolute right-5 bottom-6 rounded-xl p-5">
+                <h1 class=" font-extrabold">Meet All the heros from the field</h1>
+                <p class="my-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus rerum cupiditate ipsam repudiandae eos cumque nisi nemo explicabo quasi. Optio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="main-container mx-24 flex flex-col items-center justify-center">
+        <div class=" border-y-2 flex flex-col items-center justify-center w-full border-dashed text-black h-32">
+          <h1 class="font-bold text-5xl p-3 mb-4">Professional Hokey Club</h1>
+          <p class="pb-6">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem officia possimus, nostrum alias quos earum.</p>
+        </div>
+        <div class="grid gap-24 p-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-4 ">
+          <div class="card bg-base-100 bg-white">
+            <figure class="px-5 pt-5">
+              <div class="radial-progress text-red-500 " style="--value:87;" role="progressbar">87%</div>
+            </figure>
+            <div class="card-body items-center text-center">
+              <h2 class="card-title font-medium text-black">Player Facility</h2>
+              <p>If a dog chews shoes whose shoes does he choose?</p>
+            </div>
+          </div>
+          <div class="card bg-base-100 bg-white">
+            <figure class="px-5 pt-5">
+              <div class="radial-progress text-green-500 " style="--value:95;" role="progressbar">95%</div>
+            </figure>
+            <div class="card-body items-center text-center">
+              <h2 class="card-title font-medium text-black">Experienced Coach</h2>
+              <p>If a dog chews shoes whose shoes does he choose?</p>
+            </div>
+          </div>
+          <div class="card bg-base-100 bg-white">
+            <figure class="px-5 pt-5">
+              <div class="radial-progress text-yellow-500 " style="--value:90;" role="progressbar">90%</div>
+            </figure>
+            <div class="card-body items-center text-center">
+              <h2 class="card-title font-medium text-black">Senior Player</h2>
+              <p>If a dog chews shoes whose shoes does he choose?</p>
+            </div>
+          </div>
+          <div class="card bg-base-100 bg-white">
+            <figure class="px-5 pt-5">
+              <div class="radial-progress text-primary " style="--value:80;" role="progressbar">80%</div>
+            </figure>
+            <div class="card-body items-center text-center">
+              <h2 class="card-title font-medium text-black">Training Ground</h2>
+              <p>If a dog chews shoes whose shoes does he choose?</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class=" main-container mx-24">
+        <div class=" border-y-2 flex flex-col items-center justify-center w-full border-dashed text-black h-32">
+          <h1 class="font-bold text-5xl p-3 mb-4">Program Sectons</h1>
+          <p class="pb-6">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem officia possimus, nostrum alias quos earum.</p>
+        </div>
+        <div class="grid gap-12 p-4 grid-cols-2 md:grid-cols-2 lg:grid-cols-2 ">
+          <div class="card bg-base-100 image-full shadow-xl">
+            <figure>
+              <img
+                src="Images/2.png"
+                alt="Shoes" class="w-full"/>
+            </figure>
+            <div class="card-body mt-40">
+              <div class="flex gap-4 justify-center flex-col  text-white">
+                <h2 class="card-title mx-5">Junior Program</h2>
+                <p class="mx-5">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Non deleniti perferendis laudantium eum. Ullam, odit fugit consectetur iusto modi atque.</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn bg-red-500 border-none text-white mx-5">Register now!</button>
+              </div>
+            </div>
+          </div>
+          <div class="card bg-base-100 image-full shadow-xl">
+            <figure>
+              <img
+                src="Images/3.png"
+                alt="Shoes" class="w-full"/>
+            </figure>
+            <div class="card-body mt-40">
+              <div class="flex gap-4 justify-center flex-col  text-white">
+                <h2 class="card-title mx-5">Junior Program</h2>
+                <p class="mx-5">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Non deleniti perferendis laudantium eum. Ullam, odit fugit consectetur iusto modi atque.</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn bg-red-500 border-none text-white mx-5">Register now!</button>
+              </div>
+            </div>
+          </div>
+          <div class="card bg-base-100 image-full shadow-xl col-span-2">
+            <figure>
+              <img
+                src="Images/4.png"
+                alt="Shoes" class="w-full"/>
+            </figure>
+            <div class="card-body mt-40">
+              <div class="flex gap-4 justify-center flex-col  text-white">
+                <h2 class="card-title mx-5">Junior Program</h2>
+                <p class="mx-5">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Non deleniti perferendis laudantium eum. Ullam, odit fugit consectetur iusto modi atque.</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn bg-red-500 border-none text-white mx-5">Register now!</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="main-container mx-24">
+        <div class=" border-y-2 flex flex-col items-center justify-center w-full border-dashed text-black h-32 mb-6">
+          <h1 class="font-bold text-5xl p-3 mb-4">Our New Products</h1>
+          <p class="pb-6">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem officia possimus, nostrum alias quos earum.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-5">
+          <div class="card card-side bg-white border-gray-200 border">
+            <figure>
+              <img class="p-5"
+                src="Images/5.png"
+                alt="Movie" />
+            </figure>
+            <div class="card-body">
+              <div class="flex gap-5">
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-solid fa-star text-amber-500"></i>
+                  <p>5.0</p>
+                </div>
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-regular fa-eye"></i>
+                  <p>20</p>
+                </div>
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-regular fa-heart"></i>
+                  <p>200</p>
+                </div>
+              </div>
+              <h2 class="card-title text-black">World cup flag football</h2>
+              <p>Click the button to watch on Jetflix app.</p>
+              <div class="flex gap-10">
+                <div>
+                  <h1 class="text-red-600">Prices - $20.00</h1>
+                </div>
+                <div class="flex gap-4 items-center justify-center">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                  <p>Delivery fee: free</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card card-side bg-white border-gray-200 border">
+            <figure>
+              <img class="p-5"
+                src="Images/6.png"
+                alt="Movie" />
+            </figure>
+            <div class="card-body">
+              <div class="flex gap-5">
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-solid fa-star text-amber-500"></i>
+                  <p>5.0</p>
+                </div>
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-regular fa-eye"></i>
+                  <p>20</p>
+                </div>
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-regular fa-heart"></i>
+                  <p>200</p>
+                </div>
+              </div>
+              <h2 class="card-title text-black">World cup flag football</h2>
+              <p>Click the button to watch on Jetflix app.</p>
+              <div class="flex gap-10">
+                <div>
+                  <h1 class="text-red-600">Prices - $20.00</h1>
+                </div>
+                <div class="flex gap-4 items-center justify-center">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                  <p>Delivery fee: free</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card card-side bg-white border-gray-200 border">
+            <figure>
+              <img class="p-5"
+                src="Images/7.png"
+                alt="Movie" />
+            </figure>
+            <div class="card-body">
+              <div class="flex gap-5">
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-solid fa-star text-amber-500"></i>
+                  <p>5.0</p>
+                </div>
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-regular fa-eye"></i>
+                  <p>20</p>
+                </div>
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-regular fa-heart"></i>
+                  <p>200</p>
+                </div>
+              </div>
+              <h2 class="card-title text-black">World cup flag football</h2>
+              <p>Click the button to watch on Jetflix app.</p>
+              <div class="flex gap-10">
+                <div>
+                  <h1 class="text-red-600">Prices - $20.00</h1>
+                </div>
+                <div class="flex gap-4 items-center justify-center">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                  <p>Delivery fee: free</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card card-side bg-white border-gray-200 border">
+            <figure>
+              <img class="p-5"
+                src="Images/8.png"
+                alt="Movie" />
+            </figure>
+            <div class="card-body">
+              <div class="flex gap-5">
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-solid fa-star text-amber-500"></i>
+                  <p>5.0</p>
+                </div>
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-regular fa-eye"></i>
+                  <p>20</p>
+                </div>
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-regular fa-heart"></i>
+                  <p>200</p>
+                </div>
+              </div>
+              <h2 class="card-title text-black">World cup flag football</h2>
+              <p>Click the button to watch on Jetflix app.</p>
+              <div class="flex gap-10">
+                <div>
+                  <h1 class="text-red-600">Prices - $20.00</h1>
+                </div>
+                <div class="flex gap-4 items-center justify-center">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                  <p>Delivery fee: free</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card card-side bg-white border-gray-200 border">
+            <figure>
+              <img class="p-5"
+                src="Images/9.png"
+                alt="Movie" />
+            </figure>
+            <div class="card-body">
+              <div class="flex gap-5">
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-solid fa-star text-amber-500"></i>
+                  <p>5.0</p>
+                </div>
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-regular fa-eye"></i>
+                  <p>20</p>
+                </div>
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-regular fa-heart"></i>
+                  <p>200</p>
+                </div>
+              </div>
+              <h2 class="card-title text-black">World cup flag football</h2>
+              <p>Click the button to watch on Jetflix app.</p>
+              <div class="flex gap-10">
+                <div>
+                  <h1 class="text-red-600">Prices - $20.00</h1>
+                </div>
+                <div class="flex gap-4 items-center justify-center">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                  <p>Delivery fee: free</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card card-side bg-white border-gray-200 border">
+            <figure>
+              <img class="p-5"
+                src="Images/10.png"
+                alt="Movie" />
+            </figure>
+            <div class="card-body">
+              <div class="flex gap-5">
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-solid fa-star text-amber-500"></i>
+                  <p>5.0</p>
+                </div>
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-regular fa-eye"></i>
+                  <p>20</p>
+                </div>
+                <div class="flex gap-2 items-center justify-center">
+                  <i class="fa-regular fa-heart"></i>
+                  <p>200</p>
+                </div>
+              </div>
+              <h2 class="card-title text-black">World cup flag football</h2>
+              <p>Click the button to watch on Jetflix app.</p>
+              <div class="flex gap-10">
+                <div>
+                  <h1 class="text-red-600">Prices - $20.00</h1>
+                </div>
+                <div class="flex gap-4 items-center justify-center">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                  <p>Delivery fee: free</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="main-container mx-24 pt-12">
+        <div class=" border-y-2 flex flex-col items-center justify-center w-full border-dashed text-black h-32 mb-6">
+          <h1 class="font-bold text-5xl p-3 mb-4">Clients Question</h1>
+          <p class="pb-6">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem officia possimus, nostrum alias quos earum.</p>
+        </div>
+        <div>
+          <div class="card card-side bg-white border-gray-200 border">
+            <figure>
+              <img class="p-5"
+                src="Images/11.png"
+                alt="Movie" />
+            </figure>
+            <div class="card-body flex flex-col">
+              <div tabindex="0" class="collapse collapse-plus rounded-none border-b">
+                <div class="collapse-title text-2xl font-medium text-black">Our Equipment</div>
+                <div class="collapse-content">
+                  <p>tabindex="0" attribute is necessary to make the div focusable</p>
+                </div>
+              </div>
+              <div tabindex="0" class="collapse collapse-plus rounded-none border-b">
+                <div class="collapse-title text-2xl font-medium text-black">Hockey Training</div>
+                <div class="collapse-content">
+                  <p>tabindex="0" attribute is necessary to make the div focusable</p>
+                </div>
+              </div>
+              <div tabindex="0" class="collapse collapse-plus rounded-none border-b">
+                <div class="collapse-title text-2xl font-medium text-black">Private Lessons</div>
+                <div class="collapse-content">
+                  <p>tabindex="0" attribute is necessary to make the div focusable</p>
+                </div>
+              </div>
+              <div tabindex="0" class="collapse collapse-plus rounded-none border-b">
+                <div class="collapse-title text-2xl font-medium text-black">Ski Touring</div>
+                <div class="collapse-content">
+                  <p>tabindex="0" attribute is necessary to make the div focusable</p>
+                </div>
+              </div>
+              <div tabindex="0" class="collapse collapse-plus rounded-none border-b">
+                <div class="collapse-title text-2xl font-medium text-black">Booking</div>
+                <div class="collapse-content">
+                  <p>tabindex="0" attribute is necessary to make the div focusable</p>
+                </div>
+              </div>
+              <div tabindex="0" class="collapse collapse-plus rounded-none ">
+                <div class="collapse-title text-2xl font-medium text-black">Pricings</div>
+                <div class="collapse-content">
+                  <p>tabindex="0" attribute is necessary to make the div focusable</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="main-container mx-24 pt-12">
+        <div class=" border-y-2 flex flex-col items-center justify-center w-full border-dashed text-black h-32 mb-6">
+          <h1 class="font-bold text-5xl p-3 mb-4">Get In Touch</h1>
+          <p class="pb-6">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Autem officia possimus, nostrum alias quos earum.</p>
+        </div>
+        <div>
+          <div class="card card-side bg-white">
+            <div class="border-gray-200 border rounded-lg">
+              <div class="grid grid-rows-3 gap-5 m-12">
+                <div class="bg-lime-100 rounded-lg pl-5 pr-36 py-10">
+                  <img src="Images/Group 1171275317.png" alt="">
+                  <p>Phone Number:</p>
+                  <h1>+88017754541273</h1>
+                </div>
+                <div class="bg-amber-200 rounded-lg pl-5 pr-36 py-10">
+                  <img src="Images/Group 1171275318.png" alt="">
+                  <p>Phone Number:</p>
+                  <h1>+88017754541273</h1>
+                </div>
+                <div class="bg-sky-200 rounded-lg pl-5 pr-36 py-10">
+                  <img src="Images/Group 1171275321.png" alt="">
+                  <p>Phone Number:</p>
+                  <h1>+88017754541273</h1>
+                </div>
+              </div>
+            </div>
+            <div class="card-body grid grid-cols-2 gap-2">
+              <label class="form-control ">
+                <div class="label">
+                  <span class="label-text text-black font-bold text-xl">Your Name</span>
+                </div>
+                <input type="text" placeholder="Enter your full name" class="input input-bordered  bg-gray-100" />
+              </label>
+              <label class="form-control ">
+                <div class="label">
+                  <span class="label-text text-black font-bold text-xl">Your Email</span>
+                </div>
+                <input type="text" placeholder="Enter your email" class="input input-bordered  bg-gray-100" />
+              </label>
+              <label class="form-control ">
+                <div class="label">
+                  <span class="label-text text-black font-bold text-xl">Subject</span>
+                </div>
+                <input type="text" placeholder="Enter your full subject" class="input input-bordered  bg-gray-100" />
+              </label>
+              <label class="form-control ">
+                <div class="label">
+                  <span class="label-text text-black font-bold text-xl">Phone Number</span>
+                </div>
+                <input type="text" placeholder="Enter your full phone number" class="input input-bordered bg-gray-100" />
+              </label>
+              <label class="form-control  col-span-2 ">
+                <div class="label">
+                  <span class="label-text text-black font-bold text-xl">Message</span>
+                </div>
+                <textarea class="textarea textarea-bordered bg-gray-100 " placeholder="Write your message"></textarea>
+              </label>
+              <button class="btn btn-error text-white col-span-2">Send Message</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="main-container mx-24 pt-12 pb-8">
+        <footer class="footer footer-center bg-gray-100 text-base-content rounded-lg p-10">
+          <nav class="grid grid-flow-col">
+            <h1 class="text-black font-extrabold text-2xl">Social Media</h1>
+          </nav>
+          <nav>
+            <div class="grid grid-flow-col gap-4">
+              <i class="fa-brands fa-twitter text-2xl text-black"></i>
+              <i class="fa-brands fa-facebook-f text-2xl text-black"></i>
+              <i class="fa-brands fa-instagram text-2xl text-black"></i>
+              <i class="fa-brands fa-github text-2xl text-black"></i>
+            </div>
+          </nav>
+        </footer>
+      </section>
+    </main>
+    <footer class="footer bg-black text-base-content p-10 ">
+      <aside>
+        <h6 class="font-bold text-3xl text-white">Get In Touch</h6>
+        <p>
+          ACME Industries Ltd Lorem ipsum dolor sit amet consectetur.
+          <br />
+          Providing reliable tech since 1992 Lorem, ipsum dolor sit amet consectetur.
+          <br> Sapiente sint, eligendi sequi deleniti illum vel?
+        </p>
+        <div class="flex gap-3 items-center justify-center ">
+          <i class="fa-regular fa-envelope text-red-500"></i>
+          <p>adfhahfadj@gmail.com</p>
+        </div>
+        <div class="flex gap-3 items-center justify-center">
+          <i class="fa-solid fa-phone text-red-500"></i>
+          <p>+880123u8434745774</p>
+        </div>
+      </aside>
+      <nav>
+        <h6 class="text-white text-xl font-bold ">Services</h6>
+        <a class="link link-hover">Branding</a>
+        <a class="link link-hover">Design</a>
+        <a class="link link-hover">Marketing</a>
+        <a class="link link-hover">Advertisement</a>
+      </nav>
+      <nav>
+        <h6 class="text-white text-xl font-bold ">Company</h6>
+        <a class="link link-hover">About us</a>
+        <a class="link link-hover">Contact</a>
+        <a class="link link-hover">Jobs</a>
+        <a class="link link-hover">Press kit</a>
+      </nav>
+      <nav>
+        <h6 class="text-white text-xl font-bold ">Support</h6>
+        <a class="link link-hover">Terms of use</a>
+        <a class="link link-hover">Privacy policy</a>
+        <a class="link link-hover">Cookie policy</a>
+      </nav>
+    </footer>
+</body>
+</html>

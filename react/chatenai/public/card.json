@@ -1,0 +1,39 @@
+[
+    {
+      "id": 1,
+      "image": "https://example.com/image1.jpg",
+      "h1": "Introduction to Programming",
+      "p": "Learn the basics of programming in this introductory course."
+    },
+    {
+      "id": 2,
+      "image": "https://example.com/image2.jpg",
+      "h1": "Understanding AI",
+      "p": "Explore the concepts and applications of artificial intelligence."
+    },
+    {
+      "id": 3,
+      "image": "https://example.com/image3.jpg",
+      "h1": "Web Development Essentials",
+      "p": "Master the fundamentals of building websites and web applications."
+    },
+    {
+      "id": 4,
+      "image": "https://example.com/image4.jpg",
+      "h1": "Data Science Basics",
+      "p": "Dive into data science and learn how to analyze and visualize data."
+    },
+    {
+      "id": 5,
+      "image": "https://example.com/image5.jpg",
+      "h1": "Graphic Design Techniques",
+      "p": "Discover tips and tricks for creating stunning visual designs."
+    },
+    {
+      "id": 6,
+      "image": "https://example.com/image6.jpg",
+      "h1": "Digital Marketing Strategies",
+      "p": "Learn how to effectively promote your brand online."
+    }
+  ]
+  

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Knapsack Problem Visualizer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      padding: 20px;
+    }
+    h2, h3 {
+      color: #333;
+    }
+    #itemsInput, #capacityInput {
+      margin-bottom: 10px;
+      padding: 5px;
+      font-size: 16px;
+      width: 300px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #5c6bc0;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #itemsContainer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .item {
+      padding: 10px;
+      background: #e0e0e0;
+      border-radius: 8px;
+      width: 120px;
+      text-align: center;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s, background-color 0.3s;
+    }
+    .selected {
+      background-color: #81c784;
+      transform: scale(1.05);
+    }
+    .not-selected {
+      background-color: #ef9a9a;
+    }
+    #resultContainer {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h2>0/1 Knapsack Problem Visualizer</h2>
+
+  <label>Enter items (format: value,weight;value,weight;...):</label><br>
+  <input type="text" id="itemsInput" value="60,10;100,20;120,30"><br>
+
+  <label>Enter maximum weight capacity:</label><br>
+  <input type="number" id="capacityInput" value="50"><br>
+
+  <button onclick="startKnapsack()">Run Knapsack</button>
+
+  <h3>Items:</h3>
+  <div id="itemsContainer"></div>
+
+  <h3>Result:</h3>
+  <div id="resultContainer"></div>
+
+  <script>
+    function parseItems(input) {
+      return input.split(";").map((pair, index) => {
+        const [value, weight] = pair.split(",").map(Number);
+        return { id: index, value, weight };
+      });
+    }
+
+    function displayItems(items, selectedIndexes = []) {
+      const container = document.getElementById("itemsContainer");
+      container.innerHTML = "";
+      items.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.textContent = `Item ${index + 1}\nValue: ${item.value}\nWeight: ${item.weight}`;
+
+        if (selectedIndexes.includes(index)) {
+          div.classList.add("selected");
+        } else {
+          div.classList.add("not-selected");
+        }
+
+        container.appendChild(div);
+      });
+    }
+
+    function knapsack(items, capacity) {
+      const n = items.length;
+      const dp = Array.from({ length: n + 1 }, () => Array(capacity + 1).fill(0));
+
+      for (let i = 1; i <= n; i++) {
+        for (let w = 0; w <= capacity; w++) {
+          if (items[i - 1].weight <= w) {
+            dp[i][w] = Math.max(
+              dp[i - 1][w],
+              dp[i - 1][w - items[i - 1].weight] + items[i - 1].value
+            );
+          } else {
+            dp[i][w] = dp[i - 1][w];
+          }
+        }
+      }
+
+      let w = capacity;
+      const selectedIndexes = [];
+      for (let i = n; i > 0 && w > 0; i--) {
+        if (dp[i][w] !== dp[i - 1][w]) {
+          selectedIndexes.push(i - 1);
+          w -= items[i - 1].weight;
+        }
+      }
+
+      return { maxValue: dp[n][capacity], selectedIndexes };
+    }
+
+    function startKnapsack() {
+      const items = parseItems(document.getElementById("itemsInput").value.trim());
+      const capacity = parseInt(document.getElementById("capacityInput").value.trim(), 10);
+      const result = knapsack(items, capacity);
+
+      displayItems(items, result.selectedIndexes);
+
+      document.getElementById("resultContainer").innerHTML = `
+        <strong>Maximum value:</strong> ${result.maxValue}<br>
+        <strong>Selected item indexes:</strong> ${result.selectedIndexes.join(", ")}
+      `;
+    }
+  </script>
+</body>
+</html>

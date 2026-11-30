@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melan Inspired Template</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="font-sans bg-gray-900 text-white">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 w-full z-50 bg-gray-900 bg-opacity-90">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="#" class="text-xl md:text-2xl font-bold">Melan</a>
+      <ul class="hidden md:flex space-x-6">
+        <li><a href="#home" class="hover:text-gray-400 transition duration-300">Home</a></li>
+        <li><a href="#about" class="hover:text-gray-400 transition duration-300">About</a></li>
+        <li><a href="#services" class="hover:text-gray-400 transition duration-300">Services</a></li>
+        <li><a href="#contact" class="hover:text-gray-400 transition duration-300">Contact</a></li>
+      </ul>
+      <button id="menu-toggle" class="md:hidden text-2xl focus:outline-none">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden">
+      <ul class="flex flex-col py-4 bg-gray-800">
+        <li><a href="#home" class="block px-4 py-2 hover:bg-gray-700 transition duration-300">Home</a></li>
+        <li><a href="#about" class="block px-4 py-2 hover:bg-gray-700 transition duration-300">About</a></li>
+        <li><a href="#services" class="block px-4 py-2 hover:bg-gray-700 transition duration-300">Services</a></li>
+        <li><a href="#contact" class="block px-4 py-2 hover:bg-gray-700 transition duration-300">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative h-screen flex items-center justify-center bg-cover bg-center" style="background-image: url('https://via.placeholder.com/1920x1080');">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    <div class="relative z-10 text-center">
+      <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4">Welcome to Melan</h1>
+      <p class="text-base sm:text-lg md:text-xl lg:text-2xl mb-8 px-4 sm:px-0">Your creative journey starts here.</p>
+      <a href="#about" class="px-6 py-3 bg-blue-600 rounded-full text-white hover:bg-blue-700 transition duration-300">Learn More</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-12 md:py-20 bg-gray-800">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-8">About Us</h2>
+      <p class="text-sm sm:text-base md:text-lg text-gray-400 mb-12 px-4 sm:px-0">We are a team of passionate designers and developers dedicated to creating stunning websites and applications.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-gray-700 rounded-lg hover:bg-gray-600 transition duration-300">
+          <i class="fas fa-palette text-3xl sm:text-4xl mb-4"></i>
+          <h3 class="text-xl sm:text-2xl font-bold mb-2">Design</h3>
+          <p class="text-xs sm:text-sm text-gray-400">Beautiful and functional designs tailored to your needs.</p>
+        </div>
+        <div class="p-6 bg-gray-700 rounded-lg hover:bg-gray-600 transition duration-300">
+          <i class="fas fa-code text-3xl sm:text-4xl mb-4"></i>
+          <h3 class="text-xl sm:text-2xl font-bold mb-2">Development</h3>
+          <p class="text-xs sm:text-sm text-gray-400">Robust and scalable web applications built with care.</p>
+        </div>
+        <div class="p-6 bg-gray-700 rounded-lg hover:bg-gray-600 transition duration-300">
+          <i class="fas fa-bullhorn text-3xl sm:text-4xl mb-4"></i>
+          <h3 class="text-xl sm:text-2xl font-bold mb-2">Marketing</h3>
+          <p class="text-xs sm:text-sm text-gray-400">Strategic marketing solutions to grow your business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-12 md:py-20 bg-gray-900">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-8">Our Services</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 bg-gray-800 rounded-lg hover:bg-gray-700 transition duration-300">
+          <h3 class="text-xl sm:text-2xl font-bold mb-2">Web Design</h3>
+          <p class="text-xs sm:text-sm text-gray-400">Custom websites designed to impress your audience.</p>
+        </div>
+        <div class="p-6 bg-gray-800 rounded-lg hover:bg-gray-700 transition duration-300">
+          <h3 class="text-xl sm:text-2xl font-bold mb-2">SEO Optimization</h3>
+          <p class="text-xs sm:text-sm text-gray-400">Boost your search engine rankings with our SEO expertise.</p>
+        </div>
+        <div class="p-6 bg-gray-800 rounded-lg hover:bg-gray-700 transition duration-300">
+          <h3 class="text-xl sm:text-2xl font-bold mb-2">Content Creation</h3>
+          <p class="text-xs sm:text-sm text-gray-400">Engaging content that resonates with your target audience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-12 md:py-20 bg-gray-800">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-8">Contact Us</h2>
+      <form class="max-w-lg mx-auto">
+        <input type="text" placeholder="Your Name" class="w-full p-4 mb-4 bg-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:bg-gray-600 transition duration-300">
+        <input type="email" placeholder="Your Email" class="w-full p-4 mb-4 bg-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:bg-gray-600 transition duration-300">
+        <textarea placeholder="Your Message" class="w-full p-4 mb-4 bg-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:bg-gray-600 transition duration-300"></textarea>
+        <button type="submit" class="px-6 py-3 bg-blue-600 rounded-full text-white hover:bg-blue-700 transition duration-300">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-6 bg-gray-900">
+    <div class="container mx-auto px-4 text-center text-gray-400 text-xs sm:text-sm">
+      &copy; 2023 Melan. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- JavaScript for Smooth Scrolling and Mobile Menu -->
+  <script>
+    // Smooth Scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

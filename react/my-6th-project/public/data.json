@@ -1,0 +1,21 @@
+[
+    {
+      "id": 1,
+      "title": "Card 1",
+      "description": "This is the description for card 1.",
+      "image": "https://i.ibb.co.com/M59P7pN/photo-1573821663912-6df460f9c684.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Card 2",
+      "description": "This is the description for card 2.",
+      "image": "https://i.ibb.co.com/SNjDb8V/photo-1636907229139-1521583f8f7a.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Card 3",
+      "description": "This is the description for card 3.",
+      "image": "https://i.ibb.co.com/bQCycpD/photo-1633368475188-1f39151aa4e4.jpg"
+    }
+  ]
+  
